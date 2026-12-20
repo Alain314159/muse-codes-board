@@ -4,7 +4,7 @@ import html, json, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PINNED_CODE = "71XV07"          # <-- cambiar aquí cuando se agote
+PINNED_CODE = "71XV07"          # AGOTADO 30/30 el 2026-12-19; cambiar aquí si hay código nuevo
 PINNED_NAME = "Alain"
 BASE = "https://muse-codes-board.pages.dev"
 LANGS = ["es", "en", "pt", "hi", "he", "ar", "ko", "zh-tw", "de", "fr"]
@@ -14,7 +14,9 @@ NAMES = {"es": "Español", "en": "English", "pt": "Português", "hi": "हिन
 CSS = """*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#e8eaed;line-height:1.55}
 main{max-width:760px;margin:auto;padding:20px}h1{font-size:1.9rem}nav a{color:#8ab4f8;margin-inline-end:10px}
 .card{background:#1a1d24;border:1px solid #2c303a;border-radius:14px;padding:18px;margin:16px 0}
-.pinned{border:2px solid #f9ab00}.code{font-size:2rem;font-weight:800;letter-spacing:3px}
+.pinned{border:2px solid #f9ab00;opacity:.75}.pinned .code{text-decoration:line-through}
+.exhausted{border:2px solid #f28b82;background:#3a1f1f}.exhausted h2{margin-top:0;color:#f28b82}
+.code{font-size:2rem;font-weight:800;letter-spacing:3px}
 button{background:#8ab4f8;border:0;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer}
 input{width:100%;padding:11px;margin:6px 0 12px;border-radius:9px;border:1px solid #444;background:#111;color:#fff}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2c303a}
@@ -48,9 +50,9 @@ def page(lang, t):
 <style>{CSS}</style></head>
 <body data-copy="{e(t['copy'])}" data-copied="{e(t['copied'])}" data-ok="{e(t['ok'])}" data-err="{e(t['err'])}">
 <main><nav>{nav}</nav><h1>{e(t['h1'])}</h1>
+<section class="card exhausted" role="alert"><h2>{e(t['exhaustedTitle'])}</h2><p>{e(t['exhaustedBody'])}</p></section>
 <section class="card pinned"><small>📌 {e(t['pinned'])} · {PINNED_NAME}</small>
-<div class="code">{PINNED_CODE}</div><p>{e(t['disclosure'])}</p>
-<button onclick="cp('{PINNED_CODE}',this)">{e(t['copy'])}</button></section>
+<div class="code">{PINNED_CODE}</div><p>{e(t['disclosure'])}</p></section>
 <section class="card"><h2>{e(t['steps'])}</h2><ol><li>{e(t['step1'])}</li><li>{e(t['step2'])}</li><li>{e(t['step3'])}</li></ol></section>
 <section class="card"><h2>{e(t['board'])}</h2><p>{e(t['boardNote'])}</p><div id="codes"></div></section>
 <section class="card"><h2>{e(t['form'])}</h2><form id="f">

@@ -12,6 +12,8 @@ def test_all_languages_built_with_pinned_code_and_disclosure():
         html = (ROOT / "dist" / lang / "index.html").read_text(encoding="utf-8")
         assert "71XV07" in html and "hreflang" in html and "<title>" in html
         assert 'id="f"' in html  # formulario para dejar código
+        assert "30/30" in html and 'class="card exhausted"' in html
+        assert "cp('71XV07'" not in html  # agotado: sin botón de copiar
 
 def test_rtl_languages():
     for lang in ("he", "ar"):
